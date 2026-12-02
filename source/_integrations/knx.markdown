@@ -942,6 +942,8 @@ The KNX climate platform is used as an interface to KNX thermostats and room con
 
 Climate entities can be created from the frontend in the KNX panel or via YAML.
 
+Climate entities restore their last known HVAC mode and preset after Home Assistant is restarted, until the values are read from the KNX bus according to their state updater configuration. Nothing is sent to the bus. When a climate entity was off, it also remembers the HVAC mode it returns to when turned on. The target temperature is not restored.
+
 {% details "Configuration of KNX climate entities via YAML" %}
 
 To use your KNX thermostats in your installation, add the following lines to your top level [KNX Integration](/integrations/knx) configuration key in {% term "`configuration.yaml`" %}:
